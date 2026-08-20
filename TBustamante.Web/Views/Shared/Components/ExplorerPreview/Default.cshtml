@@ -1,0 +1,8 @@
+@model TBustamante.Web.ViewComponents.ExplorerPreviewModel
+
+<nav class="nav flex-column child-list">
+    @foreach (var item in Model.Items)
+    {
+        <div class="explorer-child">@item</div>
+    }
+</nav>

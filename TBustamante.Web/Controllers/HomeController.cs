@@ -20,13 +20,11 @@ namespace TBustamante.Web.Controllers
                 RecentWork = _portfolioData
                     .GetWorkItems()
                     .Where(x => x.Date.HasValue && !string.IsNullOrWhiteSpace(x.Title))
-                    .OrderByDescending(x => x.Date)
                     .Take(3)
                     .ToList(),
 
                 Projects = _portfolioData
                     .GetProjects()
-                    .OrderByDescending(x => x.Date)
                     .Take(3)
                     .ToList(),
 

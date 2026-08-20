@@ -132,10 +132,16 @@ window.addEventListener("resize", () => {
 
 loadPdf().catch(error => {
     console.error("Unable to load resume PDF.", error);
+    // Build the error message using safe DOM APIs to avoid injecting untrusted HTML
+    const p = document.createElement('p');
+    p.className = 'text-muted mb-0';
+    p.textContent = 'Unable to display the resume preview. ';
 
-    container.innerHTML = `
-        <p class="text-muted mb-0">
-            Unable to display the resume preview.
-            <a href="${pdfUrl}">Open the PDF directly.</a>
-        </p>`;
+    const a = document.createElement('a');
+    a.href = pdfUrl;
+    a.textContent = 'Open the PDF directly.';
+
+    p.appendChild(a);
+    container.innerHTML = '';
+    container.appendChild(p);
 });

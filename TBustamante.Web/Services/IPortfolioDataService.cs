@@ -1,4 +1,5 @@
 ﻿using TBustamante.Web.Models;
+using System.Linq;
 
 namespace TBustamante.Web.Services
 {
@@ -13,8 +14,8 @@ namespace TBustamante.Web.Services
     {
         public IReadOnlyList<WorkItemViewModel> GetWorkItems()
         {
-            return
-            [
+            var items = new WorkItemViewModel[]
+            {
                 new WorkItemViewModel
         {
             Category = "Advertising & Analytics",
@@ -126,13 +127,17 @@ namespace TBustamante.Web.Services
             LinkUrl = "/skills",
             LinkText = "Explore skills & technologies →"
         }
-            ];
+            };
+
+            return items
+                .OrderByDescending(x => x.Date ?? DateOnly.MinValue)
+                .ToList();
         }
 
         public IReadOnlyList<ProjectItemViewModel> GetProjects()
         {
-            return
-            [
+            var items = new ProjectItemViewModel[]
+            {
                 new ProjectItemViewModel
         {
             Name = "tbustamante.dev",
@@ -150,7 +155,11 @@ namespace TBustamante.Web.Services
             DemoUrl = null,
             DetailActionName = null
         }
-            ];
+            };
+
+            return items
+                .OrderByDescending(x => x.Date ?? DateOnly.MinValue)
+                .ToList();
         }
         public IReadOnlyList<SkillGroupViewModel> GetSkillGroups()
         {

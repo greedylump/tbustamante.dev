@@ -127,9 +127,7 @@ body {
             font-weight: 600;
         }
 
-.disclosure-group {
-    padding-bottom: 0.25rem;
-}
+/* disclosure-group consolidated below */
 
 .child-list {
     margin-top: 0.12rem;
@@ -362,11 +360,6 @@ body {
 /* =========================================================
    Explorer tree groups
    ========================================================= */
-
-.disclosure-group {
-    margin-top: 0.15rem;
-    padding-bottom: 0.15rem;
-}
 
 .explorer-parent-row {
     display: flex;
