@@ -1,5 +1,69 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
+﻿@{
+    ViewData["Title"] = "Resume";
+
+    var header = new PageHeaderViewModel
+    {
+        Eyebrow = "Resume",
+        Title = "Experience, skills, and technical background.",
+        Lead = "Senior software engineer with experience across .NET, web applications, integrations, data, and cloud services."
+    };
+
+    const string resumeUrl = "/files/Tony-Bustamante-Resume.pdf";
 }
+
+<div class="page-content">
+
+    <div class="row align-items-start">
+        <div class="col-lg-9">
+            <partial name="_PageHeader" model="header" />
+        </div>
+
+        <div class="col-lg-3 text-lg-end pt-lg-4 mb-4 mb-lg-0">
+            <a href="@resumeUrl"
+               download
+               class="btn btn-primary">
+                Download PDF
+            </a>
+        </div>
+    </div>
+
+    <section class="border-top pt-4">
+        <div class="resume-viewer">
+            <div class="resume-toolbar">
+                <button id="resumeZoomOut"
+                        class="btn btn-sm btn-outline-secondary"
+                        type="button"
+                        aria-label="Zoom out">
+                    −
+                </button>
+
+                <span id="resumeZoomLabel" class="resume-zoom-label">
+                    Fit Width
+                </span>
+
+                <button id="resumeZoomIn"
+                        class="btn btn-sm btn-outline-secondary"
+                        type="button"
+                        aria-label="Zoom in">
+                    +
+                </button>
+
+                <button id="resumeFitWidth"
+                        class="btn btn-sm btn-outline-secondary"
+                        type="button">
+                    Fit Width
+                </button>
+            </div>
+
+            <div id="resumeDocument"
+                 class="resume-document"
+                 data-pdf-url="@resumeUrl">
+            </div>
+        </div>
+    </section>
+
+    @section Scripts {
+        <script type="module" src="~/js/resume-viewer.js" asp-append-version="true"></script>
+    }
+
+</div>

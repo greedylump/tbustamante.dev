@@ -1,0 +1,41 @@
+@model TBustamante.Web.Models.WorkItemViewModel
+
+<article class="row py-4 border-top">
+    <div class="col-md-4">
+        @if (!string.IsNullOrWhiteSpace(Model.Category))
+        {
+            <p class="text-uppercase small text-muted mb-2">
+                @Model.Category
+            </p>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.Title))
+        {
+            <h2 class="h4">
+                @Model.Title
+            </h2>
+        }
+    </div>
+
+    <div class="col-md-8">
+        @foreach (var paragraph in Model.Paragraphs)
+        {
+            <p>@paragraph</p>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.Meta))
+        {
+            <p class="small text-muted mb-3">
+                @Model.Meta
+            </p>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.LinkUrl) &&
+             !string.IsNullOrWhiteSpace(Model.LinkText))
+        {
+            <a href="@Model.LinkUrl">
+                @Model.LinkText
+            </a>
+        }
+    </div>
+</article>

@@ -1,0 +1,34 @@
+@model TBustamante.Web.Models.ProjectItemViewModel
+
+<section class="project-item py-4 border-top">
+    <div class="row">
+        <div class="col-md-4">
+            <h3 class="h5 mb-1">@Model.Name</h3>
+            @if (!string.IsNullOrEmpty(Model.Status))
+            {
+                <div class="small text-muted">@Model.Status</div>
+            }
+        </div>
+
+        <div class="col-md-8">
+            <p>@Model.Summary</p>
+            @if (Model.Technologies?.Any() == true)
+            {
+                <p class="small text-muted mb-0">@string.Join(" · ", Model.Technologies)</p>
+            }
+
+            <p class="mt-2 mb-0">
+                @if (!string.IsNullOrEmpty(Model.DemoUrl))
+                {
+                    <a href="@Model.DemoUrl" target="_blank" rel="noopener">Demo</a>
+                }
+
+                @if (!string.IsNullOrEmpty(Model.RepositoryUrl))
+                {
+                    <span class="mx-2">·</span>
+                    <a href="@Model.RepositoryUrl" target="_blank" rel="noopener">Repository</a>
+                }
+            </p>
+        </div>
+    </div>
+</section>

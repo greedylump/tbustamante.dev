@@ -1,8 +1,226 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model TBustamante.Web.Models.HomePageViewModel
+
+@{
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="page-content">
+
+    <!-- Hero -->
+    <section class="pb-5">
+        <div class="row">
+            <div class="col-lg-8">
+                <p class="text-uppercase small text-muted mb-2">
+                    Senior Software Engineer
+                </p>
+
+                <h1 class="display-3 mb-3">
+                    Tony Bustamante
+                </h1>
+
+                <p class="lead mb-3">
+                    Senior .NET / full-stack software engineer with 9 years of experience
+                    building and maintaining production web applications.
+                </p>
+
+                <p class="text-muted mb-0">
+                    I work across backend systems, web applications, integrations,
+                    workflow automation, payments, data, and applied AI, with a focus
+                    on turning complicated business requirements into practical software.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Recent Work -->
+    <section class="py-5 border-top">
+        <div class="row mb-4">
+            <div class="col-lg-8">
+                <p class="text-uppercase small text-muted mb-2">
+                    Recent Work
+                </p>
+
+                <h2 class="display-6">
+                    Production systems built around real business problems.
+                </h2>
+            </div>
+        </div>
+
+        <div class="home-work-list">
+            @foreach (var item in Model.RecentWork)
+            {
+                <article class="row py-4 border-top">
+                    <div class="col-md-4">
+                        <h3 class="h4">@item.Title</h3>
+                    </div>
+
+                    <div class="col-md-6">
+                        @if (item.Paragraphs.Count > 0)
+                        {
+                            <p class="mb-2">
+                                @item.Paragraphs[0]
+                            </p>
+                        }
+
+                        @if (!string.IsNullOrWhiteSpace(item.Meta))
+                        {
+                            <p class="small text-muted mb-0">
+                                @item.Meta
+                            </p>
+                        }
+                    </div>
+
+                    <div class="col-md-2 text-md-end">
+                        <a asp-controller="Home"
+                           asp-action="Work">
+                            Read more →
+                        </a>
+                    </div>
+                </article>
+            }
+
+            <div class="row mt-4">
+                <div class="col-md-4"></div>
+
+                <div class="col-md-8">
+                    <a asp-controller="Home"
+                       asp-action="Work">
+                        View professional work →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Skills -->
+    <section class="py-5 border-top">
+        <div class="row">
+            <div class="col-md-4">
+                <p class="text-uppercase small text-muted mb-2">
+                    Skills &amp; Technologies
+                </p>
+            </div>
+
+            <div class="col-md-8">
+                @foreach (var group in Model.SkillGroups)
+                {
+                    <div class="mb-4">
+                        <h3 class="h5 mb-2">
+                            @group.Name
+                        </h3>
+
+                        <p class="text-muted mb-0">
+                            @string.Join(" · ", group.Skills)
+                        </p>
+                    </div>
+                }
+
+                <a asp-controller="Home"
+                   asp-action="Skills">
+                    Explore skills &amp; technologies →
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Projects -->
+    <section class="py-5 border-top">
+        <div class="row">
+            <div class="col-md-4">
+                <p class="text-uppercase small text-muted mb-2">
+                    Projects
+                </p>
+            </div>
+
+            <div class="col-md-8">
+                @foreach (var project in Model.Projects)
+                {
+                    <div class="mb-4">
+                        <h3 class="h5 mb-1">
+                            @project.Name
+                        </h3>
+
+                        <p class="text-muted mb-2">
+                            @project.Summary
+                        </p>
+
+                        @if (project.Technologies.Count > 0)
+                        {
+                            <p class="small text-muted mb-0">
+                                @string.Join(" · ", project.Technologies)
+                            </p>
+                        }
+                    </div>
+                }
+
+                <a asp-controller="Home"
+                   asp-action="Projects">
+                    View projects →
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- About -->
+    <section class="py-5 border-top">
+        <div class="row">
+            <div class="col-md-4">
+                <p class="text-uppercase small text-muted mb-2">
+                    About
+                </p>
+            </div>
+
+            <div class="col-md-8">
+                <p class="lead">
+                    My experience spans long-lived production systems, greenfield
+                    development, legacy applications, third-party integrations,
+                    internal tooling, and technical R&amp;D.
+                </p>
+
+                <p class="text-muted">
+                    My background in physics and mathematics still influences how I
+                    approach software: break complicated problems down, question the
+                    assumptions, and understand how the pieces actually fit together.
+                </p>
+
+                <a asp-controller="Home"
+                   asp-action="About">
+                    More about me →
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Contact -->
+    <section class="py-5 border-top">
+        <div class="row">
+            <div class="col-md-4">
+                <p class="text-uppercase small text-muted mb-2">
+                    Contact
+                </p>
+            </div>
+
+            <div class="col-md-8">
+                <h2 class="h3 mb-3">
+                    Get in touch.
+                </h2>
+
+                <p class="text-muted mb-3">
+                    I’m based in @PortfolioOptions.Value.Location and
+                    @PortfolioOptions.Value.Availability.ToLowerInvariant().
+                </p>
+
+                <a asp-controller="Home"
+                   asp-action="Contact">
+                    Contact details →
+                </a>
+            </div>
+        </div>
+    </section>
+
 </div>

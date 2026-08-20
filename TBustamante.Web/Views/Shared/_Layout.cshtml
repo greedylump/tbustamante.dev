@@ -1,74 +1,268 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>@ViewData["Title"] - Tony Bustamante</title>
+
     <script type="importmap"></script>
+
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/TBustamante.Web.styles.css" asp-append-version="true" />
 </head>
+
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Tony Bustamante</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
+ 
+    @inject TBustamante.Web.Services.IPortfolioDataService PortfolioDataService
+    <!-- Top bar: site identity and quick external actions -->
+    <header class="topbar bg-dark text-white sticky-top">
+        <div class="container-fluid d-flex align-items-center justify-content-between px-3">
+
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-sm btn-outline-light d-lg-none"
+                        type="button"
+                        data-bs-toggle="offcanvas"
+                        data-bs-target="#explorerOffcanvas"
+                        aria-controls="explorerOffcanvas">
+                    ☰
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark"
-                               asp-controller="Home"
-                               asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark"
-                               asp-controller="Home"
-                               asp-action="About">About</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark"
-                               asp-controller="Home"
-                               asp-action="Work">Work</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark"
-                               asp-controller="Home"
-                               asp-action="Projects">Projects</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark"
-                               asp-controller="Home"
-                               asp-action="Resume">Resume</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark"
-                               asp-controller="Home"
-                               asp-action="Contact">Contact</a>
-                        </li>
-                    </ul>
-                </div>
+
+                <a class="brand fw-semibold font-monospace text-decoration-none"
+                   asp-controller="Home"
+                   asp-action="Index"
+                   aria-label="Go to home page">
+                    @PortfolioOptions.Value.SiteName
+                </a>
+
+                <span class="text-white-50 small d-none d-sm-inline">
+                    @PortfolioOptions.Value.Role
+                </span>
+
+                <span class="text-white-50 small d-none d-sm-inline">
+                    ·
+                </span>
+
+                <span class="text-white-50 small d-none d-sm-inline">
+                    @PortfolioOptions.Value.Location
+                </span>
+
+                <span class="text-white-50 small d-none d-sm-inline">
+                    ·
+                </span>
+
+                <span class="text-success small d-none d-sm-inline">
+                    ● @PortfolioOptions.Value.Availability
+                </span>
             </div>
-        </nav>
+
+            <div class="d-flex align-items-center gap-2">
+                <a class="text-white small"
+                   href="@PortfolioOptions.Value.GitHubUrl">
+                    GitHub
+                </a>
+
+                <span class="text-white-50">|</span>
+
+                <a class="text-white small"
+                   href="@PortfolioOptions.Value.LinkedInUrl"
+              >
+                    LinkedIn
+                </a>
+
+                <span class="text-white-50">|</span>
+
+                <a class="text-white small"
+                   href="mailto:@PortfolioOptions.Value.Email">
+                    Email
+                </a>
+
+                <span class="text-white-50">|</span>
+
+                <a href="/files/Tony-Bustamante-Resume.pdf" download>
+                    Resume
+                </a>
+            </div>
+
+        </div>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
+
+    <div class="d-flex app-shell">
+        @{
+            var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+            var workItems = PortfolioDataService.GetWorkItems().OrderByDescending(x => x.Date).Take(3);
+            var projects = PortfolioDataService.GetProjects().OrderByDescending(x => x.Date).Take(3);
+        }
+        <!-- Explorer: offcanvas for small screens -->
+        <div class="offcanvas offcanvas-start d-lg-none" tabindex="-1" id="explorerOffcanvas" aria-labelledby="explorerOffcanvasLabel">
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title" id="explorerOffcanvasLabel">Explorer</h5>
+                <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                <nav class="nav flex-column">
+                    <a class="nav-link @(currentAction == "Index" ? "active" : "")" asp-controller="Home" asp-action="Index">Home</a>
+                    <a class="nav-link @(currentAction == "About" ? "active" : "")" asp-controller="Home" asp-action="About">About</a>
+
+                    <div class="disclosure-group">
+                        <div class="explorer-parent-row">
+                            <a class="nav-link explorer-parent-link @(currentAction == "Work" ? "active" : "")"
+                               asp-controller="Home"
+                               asp-action="Work">
+                                Work
+                            </a>
+
+                            <button class="btn btn-sm disclosure-toggle"
+                                    type="button"
+                                    aria-expanded="true"
+                                    aria-label="Toggle Work children">
+                                <span class="chev">▾</span>
+                            </button>
+                        </div>
+
+                        <nav class="nav flex-column child-list">
+                            @foreach (var item in workItems)
+                            {
+                                @if (!string.IsNullOrWhiteSpace(item.Title))
+                                {
+                                    <div class="explorer-child">
+                                        @item.Title
+                                    </div>
+                                }
+                            }
+                        </nav>
+                    </div>
+
+                    <div class="disclosure-group">
+                        <div class="explorer-parent-row">
+                            <button class="btn btn-sm disclosure-toggle"
+                                    type="button"
+                                    aria-expanded="true"
+                                    aria-label="Toggle Projects children">
+                                <span class="chev">▾</span>
+                            </button>
+
+                            <a class="nav-link explorer-parent-link @(currentAction == "Projects" ? "active" : "")"
+                               asp-controller="Home"
+                               asp-action="Projects">
+                                Projects
+                            </a>
+                        </div>
+
+                        <nav class="nav flex-column child-list">
+                            @foreach (var project in projects)
+                            {
+                                <div class="explorer-child">
+                                    @project.Name
+                                </div>
+                            }
+                        </nav>
+                    </div>
+
+                    <a class="nav-link mt-3 @(currentAction == "Skills" ? "active" : "")" asp-controller="Home" asp-action="Skills">Skills</a>
+                    <a class="nav-link @(currentAction == "Resume" ? "active" : "")" asp-controller="Home" asp-action="Resume">Resume</a>
+                    <a class="nav-link @(currentAction == "Contact" ? "active" : "")" asp-controller="Home" asp-action="Contact">Contact</a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Explorer: persistent for md+ -->
+        <aside class="explorer d-none d-lg-block">
+            <div class="px-3">
+                <h6>EXPLORER</h6>
+                <nav class="nav flex-column mt-3">
+                    <a class="nav-link @(currentAction == "Index" ? "active" : "")" asp-controller="Home" asp-action="Index">Home</a>
+                    <a class="nav-link @(currentAction == "About" ? "active" : "")" asp-controller="Home" asp-action="About">About</a>
+
+                    <div class="disclosure-group">
+                        <div class="explorer-parent-row">
+                            <button class="btn btn-sm disclosure-toggle"
+                                    type="button"
+                                    aria-expanded="true"
+                                    aria-label="Toggle Work children">
+                                <span class="chev">▾</span>
+                            </button>
+
+                            <a class="nav-link explorer-parent-link @(currentAction == "Work" ? "active" : "")"
+                               asp-controller="Home"
+                               asp-action="Work">
+                                Work
+                            </a>
+                        </div>
+
+                        <nav class="nav flex-column child-list">
+                            @foreach (var item in workItems)
+                            {
+                                @if (!string.IsNullOrWhiteSpace(item.Title))
+                                {
+                                    <div class="explorer-child">
+                                        @item.Title
+                                    </div>
+                                }
+                            }
+                        </nav>
+                    </div>
+
+                    <div class="disclosure-group">
+                        <div class="explorer-parent-row">
+                            <button class="btn btn-sm disclosure-toggle"
+                                    type="button"
+                                    aria-expanded="true"
+                                    aria-label="Toggle Projects children">
+                                <span class="chev">▾</span>
+                            </button>
+
+                            <a class="nav-link explorer-parent-link @(currentAction == "Projects" ? "active" : "")"
+                               asp-controller="Home"
+                               asp-action="Projects">
+                                Projects
+                            </a>
+                        </div>
+
+                        <nav class="nav flex-column child-list">
+                            @foreach (var project in projects)
+                            {
+                                <div class="explorer-child">
+                                    @project.Name
+                                </div>
+                            }
+                        </nav>
+                    </div>
+
+                    <a class="nav-link mt-3 @(currentAction == "Skills" ? "active" : "")" asp-controller="Home" asp-action="Skills">Skills</a>
+                    <a class="nav-link @(currentAction == "Resume" ? "active" : "")" asp-controller="Home" asp-action="Resume">Resume</a>
+                    <a class="nav-link @(currentAction == "Contact" ? "active" : "")" asp-controller="Home" asp-action="Contact">Contact</a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main workspace -->
+        <main class="workspace flex-grow-1" tabindex="0">
             @RenderBody()
+
+            <!-- Back to top control (visually restrained) -->
+            <button id="backToTop" class="btn btn-sm btn-outline-secondary back-to-top" title="Back to top" aria-label="Back to top" aria-hidden="true">
+                ↑
+            </button>
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            © 2026 Tony Bustamante
+    <footer class="border-top">
+        <div class="container py-4">
+            <span class="text-muted">
+                &copy; 2026 Tony Bustamante
+            </span>
         </div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
+
+

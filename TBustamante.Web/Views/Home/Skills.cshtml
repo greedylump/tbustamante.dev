@@ -1,0 +1,28 @@
+﻿@model TBustamante.Web.Models.SkillsPageViewModel
+
+@{
+    ViewData["Title"] = "Skills";
+}
+
+<div class="page-content">
+
+    <partial name="_PageHeader" model="Model.Header" />
+
+    @foreach (var group in Model.Groups)
+    {
+        <section class="row py-4 border-top">
+            <div class="col-md-4">
+                <h2 class="h5">
+                    @group.Name
+                </h2>
+            </div>
+
+            <div class="col-md-8">
+                <p class="text-muted mb-0">
+                    @string.Join(" · ", group.Skills)
+                </p>
+            </div>
+        </section>
+    }
+
+</div>

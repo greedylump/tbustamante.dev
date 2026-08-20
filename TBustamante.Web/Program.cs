@@ -1,8 +1,13 @@
+using TBustamante.Web.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-
+// Bind portfolio configuration for site identity
+builder.Services.Configure<TBustamante.Web.Models.PortfolioOptions>(builder.Configuration.GetSection("Portfolio"));
+builder.Services.AddSingleton<IPortfolioDataService, MockPortfolioDataService>();
+builder.Services.AddHttpContextAccessor();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

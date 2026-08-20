@@ -1,5 +1,63 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
+﻿@{
+    ViewData["Title"] = "Contact";
+
+    var header = new PageHeaderViewModel
+    {
+        Eyebrow = "Contact",
+        Title = "Get in touch.",
+        Lead = "The easiest way to reach me is by email.",
+        Description = "I’m based in the Dallas–Fort Worth area and open to conversations about software engineering, consulting, and project work."
+    };
 }
+
+<div class="page-content">
+
+    <partial name="_PageHeader" model="header" />
+
+    <section class="row py-4 border-top">
+        <div class="col-md-4">
+            <h2 class="h5">Email</h2>
+        </div>
+
+        <div class="col-md-8">
+            <p class="mb-0">
+                <a href="mailto:@PortfolioOptions.Value.Email">
+                    @PortfolioOptions.Value.Email
+                </a>
+            </p>
+        </div>
+    </section>
+
+    <section class="row py-4 border-top">
+        <div class="col-md-4">
+            <h2 class="h5">Elsewhere</h2>
+        </div>
+
+        <div class="col-md-8">
+            <p class="mb-2">
+                <a href="@PortfolioOptions.Value.LinkedInUrl">LinkedIn</a>
+            </p>
+
+            <p class="mb-0">
+                <a href="@PortfolioOptions.Value.GitHubUrl">GitHub</a>
+            </p>
+        </div>
+    </section>
+
+    <section class="row py-4 border-top">
+        <div class="col-md-4">
+            <h2 class="h5">Location</h2>
+        </div>
+
+        <div class="col-md-8">
+            <p class="mb-1">
+                @PortfolioOptions.Value.Location
+            </p>
+
+            <p class="text-muted mb-0">
+                @PortfolioOptions.Value.Availability
+            </p>
+        </div>
+    </section>
+
+</div>
